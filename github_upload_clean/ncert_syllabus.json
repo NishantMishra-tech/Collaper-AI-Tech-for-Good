@@ -1,0 +1,87 @@
+{
+  "_how_to_edit": "Edit or add any Class and Subject below. Collaper AI reads this file live!",
+  "Class 7": {
+    "Science (Curiosity)": [
+      "1. The Ever-Evolving World of Science",
+      "2. Exploring Substances: Acidic, Basic, and Neutral",
+      "3. Electricity: Circuits and Their Components",
+      "4. The World of Metals and Non-metals",
+      "5. Changes Around Us: Physical and Chemical",
+      "6. Adolescence: A Stage of Growth and Change",
+      "7. Heat Transfer in Nature",
+      "8. Measurement of Time and Motion",
+      "9. Life Processes in Animals",
+      "10. Life Processes in Plants",
+      "11. Light: Shadows and Reflections",
+      "12. Earth, Moon, and the Sun"
+    ],
+    "Mathematics (Ganita Prakash)": [
+      "1. Large Numbers Around Us",
+      "2. Arithmetic Expressions",
+      "3. A Peek Beyond the Point",
+      "4. Expressions using Letter-Numbers",
+      "5. Parallel and Intersecting Lines",
+      "6. Number Play",
+      "7. A Tale of Three Intersecting Lines",
+      "8. Working with Fractions",
+      "9. Geometric Twins",
+      "10. Operations with Integers",
+      "11. Finding Common Ground",
+      "12. Connecting the Dots",
+      "13. Constructions and Tilings",
+      "14. Finding the Unknown"
+    ],
+    "Social Science (Exploring Society)": [
+      "1. Geographical Diversity of India",
+      "2. Understanding the Weather",
+      "3. Climates of India",
+      "4. New Beginnings: Cities and States",
+      "5. The Rise of Empires",
+      "6. The Age of Reorganisation",
+      "7. The Gupta Era: An Age of Tireless Creativity",
+      "8. How the Land Becomes Sacred",
+      "9. From the Rulers to the Ruled: Types of Governments",
+      "10. The Constitution of India: An Introduction",
+      "11. From Barter to Money",
+      "12. Understanding Markets"
+    ],
+    "English (Poorvi)": [
+      "1. Learning Together",
+      "2. Wit and Humour",
+      "3. Dreams and Discoveries",
+      "4. Travel and Adventure",
+      "5. Bravehearts"
+    ],
+    "Hindi (Malhar)": [
+      "1. Maa Kah Ek Kahani",
+      "2. Teen Buddhiman",
+      "3. Phool aur Kaanta",
+      "4. Pani Re Pani",
+      "5. Nahi Hona Beemar",
+      "6. Giridhar Kavirai ki Kundaliyan",
+      "7. Varsha Bahar",
+      "8. Birju Maharaj se Sakshatkar",
+      "9. Chidiya",
+      "10. Meera ke Pad"
+    ],
+    "Sanskrit (Deepakam)": [
+      "1. Vande Bharatam",
+      "2. Naasti Tyagasamam Sukham",
+      "3. Shrutvaiva Pathitavya",
+      "4. Swachhata Grihe Grama Cha",
+      "5. Sarve Bhavantu Sukhinah"
+    ]
+  },
+  "Class 6": {
+    "Textbooks": "Curiosity (Science), Ganita Prakash (Maths), Exploring Society (SST), Poorvi (English), Malhar (Hindi), Deepakam (Sanskrit)"
+  },
+  "Class 8": {
+    "Textbooks": "Curiosity (Science), Ganita Prakash (Maths), Exploring Society (SST), Poorvi (English), Malhar (Hindi), Deepakam (Sanskrit)"
+  },
+  "Classes 1 to 5": {
+    "Textbooks": "Mridang/Santoor (English), Sarangi/Veena (Hindi), Joyful Mathematics/Maths Mela (Maths), Our Wondrous World (EVS)"
+  },
+  "Classes 9 to 12": {
+    "Textbooks": "Latest NEP 2020 / Rationalized NCERT editions (Class 9 updating in 2026-27, Classes 10-11 in 2027-28, Class 12 in 2028-29)"
+  }
+}

@@ -1,0 +1,3 @@
+nicegui
+pypdf
+pdfminer.six
