@@ -1110,5 +1110,5 @@ async def _warmup_models():
 
 app.on_startup(_warmup_models)
 
-ui.run(title="Collaper AI — Tech for Good", port=8501, native=True, window_size=(1280, 820), reload=False, show=False)
 
+ui.run(title="Collaper AI — Tech for Good", port=8501, native=False, reload=False, show=False)
