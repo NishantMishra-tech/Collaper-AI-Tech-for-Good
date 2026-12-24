@@ -20,7 +20,7 @@
 - **📄 Document Studio:** Exports study materials and reports directly into .pdf, .docx, .pptx, and .xlsx formats.
 - **🆘 Helpline & Utility Modes:** Quick access to emergency information, navigation assistance, and productivity tools.
 - **⚡ Multi-Provider AI Fallback Engine:** Automatically switches across fast Gemini models and open image-generation endpoints (Hugging Face & Cloudflare) for high reliability.
-- **🔒 Privacy-First Design:** Includes an **Incognito Mode** and stores API keys locally in  ppol.env (excluded from version control).
+- **🔒 Privacy-First Design:** Includes an **Incognito Mode** and stores API keys locally in  appol.env (excluded from version control).
 
 ---
 
@@ -36,18 +36,18 @@
 ## 🚀 How to Run Locally
 
 1. **Clone the repository:**
-   `ash
+   ````bash
    git clone <YOUR_GITHUB_REPO_URL>
    cd <YOUR_REPO_FOLDER>
    `
 
 2. **Install dependencies:**
-   `ash
+   ````bash
    pip install nicegui google-generativeai requests
    `
 
 3. **Configure your API keys:**
-   Create a file named  ppol.env in the root folder and add:
+   Create a file named  appol.env in the root folder and add:
    `env
    GEMINI_API_KEY=your_gemini_api_key_here
    HF_TOKEN=your_huggingface_token_optional
@@ -56,10 +56,10 @@
    `
 
 4. **Launch Collaper AI:**
-   `ash
+   ````bash
    python appl.py
    `
-   The app opens automatically in your browser at http://localhost:8080.
+   The app opens automatically in your browser at http://localhost:8501.
 
 ---
 
