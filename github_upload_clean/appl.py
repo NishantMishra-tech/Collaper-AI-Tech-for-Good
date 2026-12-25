@@ -1111,4 +1111,4 @@ async def _warmup_models():
 app.on_startup(_warmup_models)
 
 
-ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 8501)), native=False, reload=False, show=False, uvicorn_ws_max_size=50 * 1024 * 1024)
+ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 8501)), native=False, reload=False, show=False, ws_max_size=50 * 1024 * 1024)
