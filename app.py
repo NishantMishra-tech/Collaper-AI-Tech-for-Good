@@ -1,4 +1,4 @@
-﻿import time
+import time
 import socket
 _orig_gai = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: [r for r in _orig_gai(*a, **k) if r[0] == socket.AF_INET] or _orig_gai(*a, **k)
@@ -188,7 +188,7 @@ def create_export_file(title: str, content: str, fmt: str) -> tuple:
                 tf.clear()
                 for b_idx, line in enumerate(group):
                     p = tf.paragraphs[0] if b_idx == 0 else tf.add_paragraph()
-                    p.text = line.lstrip("-â€¢* ")
+                    p.text = line.lstrip("-•* ")
                     p.font.size = Pt(16)
             out = EXPORTS_DIR / f"{safe_slug}_{stamp}.pptx"
             prs.save(str(out))
@@ -557,8 +557,8 @@ def main_page():
     ui.add_head_html(f"<script>{SPEECH_JS}</script>")
     ui.add_body_html("""
     <div class="scroll-nav-stack">
-        <button id="collaper-scroll-top-btn" class="scroll-nav-btn" onclick="window.scrollToTopCollaper()" title="Go to top">â†‘</button>
-        <button id="collaper-scroll-bottom-btn" class="scroll-nav-btn" onclick="window.scrollToBottomCollaper()" title="Go to bottom">â†“</button>
+        <button id="collaper-scroll-top-btn" class="scroll-nav-btn" onclick="window.scrollToTopCollaper()" title="Go to top">↑</button>
+        <button id="collaper-scroll-bottom-btn" class="scroll-nav-btn" onclick="window.scrollToBottomCollaper()" title="Go to bottom">↓</button>
     </div>
     """)
 
@@ -575,7 +575,7 @@ def main_page():
         "stock": {"title": "Stock Market Studio", "bracket_hint": '(Try: "Analyze Tata Motors stock")', "subtitle": "Market insights & financial literacy.", "icon": "trending_up", "placeholder": "Type a stock name or market question...", "card_style": "background: #0F292E; border: 2px solid #10B981; color: #ECFDF5;", "icon_box_style": "background: #10B981; color: #042F2E;", "title_color": "text-emerald-300", "hint_color": "text-emerald-200/90", "sub_color": "text-emerald-100/75", "back_btn_classes": "bg-emerald-500 text-slate-950 font-bold rounded-lg px-3 py-1 text-xs"},
         "builder": {"title": "App Builder Studio", "bracket_hint": '(Try: "Build a Python quiz game")', "subtitle": "Generate complete apps, websites, and code.", "icon": "code", "placeholder": "Describe the app or website to build...", "card_style": "background: #1B154A; border: 2px solid #8B5CF6; color: #F5F3FF;", "icon_box_style": "background: #8B5CF6; color: #FFFFFF;", "title_color": "text-violet-300", "hint_color": "text-cyan-300", "sub_color": "text-violet-200/75", "back_btn_classes": "bg-violet-500 text-white font-bold rounded-lg px-3 py-1 text-xs"},
         "maps": {"title": "Maps Explorer", "bracket_hint": '(Try: "Distance from Ankleshwar to Surat")', "subtitle": "Explore routes, distances, and landmarks.", "icon": "map", "placeholder": "Enter a city, route, or landmark...", "card_style": "background: #E0F2FE; border: 2px solid #0284C7; color: #0C4A6E;", "icon_box_style": "background: #0284C7; color: #FFFFFF;", "title_color": "text-sky-900", "hint_color": "text-teal-800", "sub_color": "text-sky-800/80", "back_btn_classes": "bg-sky-700 text-white font-bold rounded-lg px-3 py-1 text-xs"},
-        "education": {"title": "Education & Notes Hub", "bracket_hint": '(Try: "Ch 3 notes" or "Ch 3 notes and make PPT")', "subtitle": "Class 1â€“12 study notes & instant PPT/PDF generators.", "icon": "school", "placeholder": 'Type e.g. "Ch 3 notes" or "Ch 3 notes and make PPT"...', "card_style": "background: #FEF9C3; border: 2px solid #D97706; color: #1E3A8A;", "icon_box_style": "background: #1D4ED8; color: #FFFFFF;", "title_color": "text-blue-900", "hint_color": "text-amber-800", "sub_color": "text-blue-800/80", "back_btn_classes": "bg-blue-800 text-white font-bold rounded-lg px-3 py-1 text-xs"},
+        "education": {"title": "Education & Notes Hub", "bracket_hint": '(Try: "Ch 3 notes" or "Ch 3 notes and make PPT")', "subtitle": "Class 1–12 study notes & instant PPT/PDF generators.", "icon": "school", "placeholder": 'Type e.g. "Ch 3 notes" or "Ch 3 notes and make PPT"...', "card_style": "background: #FEF9C3; border: 2px solid #D97706; color: #1E3A8A;", "icon_box_style": "background: #1D4ED8; color: #FFFFFF;", "title_color": "text-blue-900", "hint_color": "text-amber-800", "sub_color": "text-blue-800/80", "back_btn_classes": "bg-blue-800 text-white font-bold rounded-lg px-3 py-1 text-xs"},
         "doc_studio": {"title": "Document Studio", "bracket_hint": '(Pick Target Format, then describe your topic)', "subtitle": "Creates downloadable PDF, PPT, Word, and Excel files.", "icon": "description", "placeholder": "Describe the document or presentation to generate...", "card_style": "background: #FFFFFF; border: 2px solid #2563EB; color: #0F172A;", "icon_box_style": "background: #2563EB; color: #FFFFFF;", "title_color": "text-blue-700", "hint_color": "text-indigo-700", "sub_color": "text-slate-600", "back_btn_classes": "bg-blue-600 text-white font-bold rounded-lg px-3 py-1 text-xs"},
         "helpline": {"title": "Safe Support and Helpline", "bracket_hint": '(Confidential help for bullying, cyberbullying, or distress)', "subtitle": "Formats your incident report and connects you to Indian National Helplines (1098, 1930, 14416).", "icon": "shield", "placeholder": "Describe what happened with any details (where, when, who)...", "card_style": "background: #F0FDFA; border: 2px solid #0D9488; color: #134E4A;", "icon_box_style": "background: #0D9488; color: #FFFFFF;", "title_color": "text-teal-900", "hint_color": "text-teal-700", "sub_color": "text-teal-800/80", "back_btn_classes": "bg-teal-700 text-white font-bold rounded-lg px-3 py-1 text-xs"},
         "incognito": {"title": "Incognito Mode", "bracket_hint": '(Zero chat history saved on this device)', "subtitle": "Stealth privacy session.", "icon": "visibility_off", "placeholder": "Ask privately (nothing will be saved)...", "card_style": "background: #18181B; border: 2px solid #EF4444; color: #F4F4F5;", "icon_box_style": "background: #EF4444; color: #FFFFFF;", "title_color": "text-red-400", "hint_color": "text-amber-300", "sub_color": "text-zinc-400", "back_btn_classes": "bg-red-600 text-white font-bold rounded-lg px-3 py-1 text-xs"},
@@ -677,9 +677,9 @@ def main_page():
     def refresh_top_controls():
         top_left_row.clear()
         with top_left_row:
-            ui.button("â‰¡ History", on_click=lambda: (refresh_history_drawer(), history_drawer.toggle())).props("unelevated dense").classes("nav-darkblue-btn")
+            ui.button("≡ History", on_click=lambda: (refresh_history_drawer(), history_drawer.toggle())).props("unelevated dense").classes("nav-darkblue-btn")
             if state["active_mode"] == "chat" and state["messages"]:
-                ui.button("â† Main Screen", on_click=go_to_main_screen).props("unelevated dense").classes("nav-home-btn")
+                ui.button("← Main Screen", on_click=go_to_main_screen).props("unelevated dense").classes("nav-home-btn")
             with ui.element("div").classes("depth-toggle-wrap"):
                 ui.button("Basic", on_click=lambda: set_depth("basic")).props("flat dense").classes("depth-btn depth-btn-active" if state["response_depth"] == "basic" else "depth-btn depth-btn-inactive")
                 ui.button("Pro", on_click=lambda: set_depth("pro")).props("flat dense").classes("depth-btn depth-btn-active" if state["response_depth"] == "pro" else "depth-btn depth-btn-inactive")
@@ -765,12 +765,12 @@ def main_page():
                     def show_main_plus_items():
                         menu_box.clear()
                         with menu_box:
-                            ui.menu_item("ðŸ“Ž  Add file", on_click=lambda: (plus_menu.close(), hidden_uploader.run_method("pickFiles"))).classes("rounded-lg text-sm font-medium text-slate-800")
-                            ui.menu_item("ðŸŽ¨  Create image", on_click=lambda: (plus_menu.close(), state.update({"create_image_next": True}), refresh_workspace())).classes("rounded-lg text-sm font-medium text-slate-800")
+                            ui.menu_item("📎  Add file", on_click=lambda: (plus_menu.close(), hidden_uploader.run_method("pickFiles"))).classes("rounded-lg text-sm font-medium text-slate-800")
+                            ui.menu_item("🎨  Create image", on_click=lambda: (plus_menu.close(), state.update({"create_image_next": True}), refresh_workspace())).classes("rounded-lg text-sm font-medium text-slate-800")
                             ui.separator().classes("my-1")
                             with ui.menu_item(on_click=show_modes_submenu).props("auto-close=false").classes("rounded-lg text-sm font-semibold text-slate-900"):
                                 with ui.row().classes("w-full items-center justify-between"):
-                                    ui.label("âš¡  Modes")
+                                    ui.label("⚡  Modes")
                                     ui.icon("chevron_right", size="18px")
 
                     def show_modes_submenu():
@@ -781,7 +781,7 @@ def main_page():
                                     ui.icon("arrow_back", size="16px")
                                     ui.label("Back")
                             ui.separator().classes("my-1")
-                            for m_key, m_title in [("stock", "ðŸ“ˆ  Stock Market"), ("builder", "ðŸ› ï¸  App Builder"), ("maps", "ðŸ—ºï¸  Maps"), ("education", "ðŸŽ“  Education"), ("doc_studio", "ðŸ“„  Document Studio"), ("helpline", "ðŸ›¡ï¸  Safe Support (Helpline)"), ("incognito", "ðŸ•µï¸  Incognito Mode")]:
+                            for m_key, m_title in [("stock", "📈  Stock Market"), ("builder", "🛠️  App Builder"), ("maps", "🗺️  Maps"), ("education", "🎓  Education"), ("doc_studio", "📄  Document Studio"), ("helpline", "🛡️  Safe Support (Helpline)"), ("incognito", "🕵️  Incognito Mode")]:
                                 ui.menu_item(m_title, on_click=lambda _, k=m_key: open_dedicated_mode_page(k, plus_menu)).classes("rounded-lg text-sm font-medium text-slate-800")
 
                     def open_plus_menu():
@@ -948,7 +948,7 @@ def main_page():
                             ui.label(meta["title"]).classes(f"text-lg font-extrabold {meta['title_color']}")
                             ui.label(meta["bracket_hint"]).classes(f"text-xs font-semibold {meta['hint_color']}")
                         ui.label(meta["subtitle"]).classes(f"text-xs {meta['sub_color']}")
-                ui.button("â† Back to Main Screen", on_click=go_to_main_screen).props("unelevated dense").classes(meta["back_btn_classes"])
+                ui.button("← Back to Main Screen", on_click=go_to_main_screen).props("unelevated dense").classes(meta["back_btn_classes"])
 
             if mode_key == "education":
                 with ui.row().classes("w-full items-center gap-3 mt-4"):
@@ -1099,7 +1099,4 @@ async def _warmup_models():
 
 app.on_startup(_warmup_models)
 
-ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 7860)), native=False, window_size=(1280, 820), reload=False, show=False, uvicorn_ws_max_size=50 * 1024 * 1024)
-
-
-
+ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 7860)), native=False, window_size=(1280, 820), reload=False, show=False)
