@@ -1110,6 +1110,8 @@ async def _warmup_models():
 
 app.on_startup(_warmup_models)
 
+ui.add_head_html('<script>setInterval(function(){fetch("/").catch(function(){});},25000);</script>', shared=True)
 
 ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 8501)), native=False, reload=False, show=False, reconnect_timeout=30.0, ws_max_size=50 * 1024 * 1024)
+
 
