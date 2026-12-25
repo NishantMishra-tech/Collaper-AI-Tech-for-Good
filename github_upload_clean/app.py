@@ -27,8 +27,8 @@ except ImportError:
 try:
     from ai_backend import FAST_MODELS, PRO_MODELS, generate_fast_image
 except ImportError:
-    FAST_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest", "gemma-4-31b-it"]
-    PRO_MODELS = ["gemini-flash-latest", "gemini-pro-latest", "gemma-4-31b-it"]
+    FAST_MODELS = ["gemini-3.5-flash-lite", "@cf/meta/llama-3.1-8b-instruct-fast", "gemini-3-flash-preview"]
+    PRO_MODELS = ["gemini-3-flash-preview", "@cf/meta/llama-3.1-8b-instruct-fast", "gemini-3.5-flash-lite"]
     generate_fast_image = None
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -40,26 +40,12 @@ EXPORTS_DIR.mkdir(exist_ok=True)
 _CACHED_API_KEY = None
 
 
-
-def load_all_keys() -> dict:
-    keys = {"GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", ""), "HF_TOKEN": os.environ.get("HF_TOKEN", ""), "CF_ACCOUNT_ID": os.environ.get("CF_ACCOUNT_ID", ""), "CF_API_TOKEN": os.environ.get("CF_API_TOKEN", "")}
-    if ENV_FILE.exists():
-        for line in ENV_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
-            line = line.strip()
-            if not line or line.startswith("#"): continue
-            if "=" in line:
-                k, v = line.split("=", 1)
-                k, v = k.strip(), v.strip().strip('"').strip("'")
-                if k in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "API_KEY"): keys["GEMINI_API_KEY"] = v
-                elif k in keys: keys[k] = v
-            elif line.startswith("AIza") and not keys["GEMINI_API_KEY"]: keys["GEMINI_API_KEY"] = line
-    return keys
-
 def load_api_key() -> str:
     global _CACHED_API_KEY
     if _CACHED_API_KEY:
         return _CACHED_API_KEY
-    if ENV_FILE.exists():
+    if ENV_FILE and ENV_FILE.exists():
+
         for line in ENV_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
             line = line.strip()
             if not line or line.startswith("#"):
