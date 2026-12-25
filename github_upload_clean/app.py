@@ -134,18 +134,8 @@ def is_image_generation_request(prompt: str, flag_enabled: bool) -> bool:
 
 def save_file_explorer(src_path: str, default_name: str):
     try:
-        import tkinter as tk
-        from tkinter import filedialog
-        root = tk.Tk()
-        root.withdraw()
-        root.attributes("-topmost", True)
-        ext = Path(default_name).suffix
-        dest = filedialog.asksaveasfilename(title="Save File As", initialfile=default_name, defaultextension=ext, filetypes=[(f"{ext.upper().lstrip(chr(46))} File", f"*{ext}"), ("All Files", "*.*")])
-        root.destroy()
-        if dest:
-            shutil.copy2(src_path, dest)
-            return dest
-        return "CANCELLED"
+        ui.download(src_path, default_name)
+        return default_name
     except Exception:
         return None
 
@@ -1083,8 +1073,10 @@ async def _warmup_models():
     except Exception:
         pass
 
+ui.add_head_html('<script>setInterval(function(){fetch("/").catch(function(){});},25000);</script>', shared=True)
 from nicegui import core
 core.sio.eio.max_http_buffer_size = 50 * 1024 * 1024
 ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 8501)), native=False, reload=False, show=False, reconnect_timeout=30.0)
+
 
 
