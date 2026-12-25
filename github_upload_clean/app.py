@@ -1097,7 +1097,8 @@ async def _warmup_models():
     except Exception:
         pass
 
-app.on_startup(_warmup_models)
+from nicegui import core
+core.sio.eio.max_http_buffer_size = 50 * 1024 * 1024
+ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 8501)), native=False, reload=False, show=False, reconnect_timeout=30.0)
 
-ui.run(title="Collaper AI — Tech for Good", host="0.0.0.0", port=int(os.environ.get("PORT", 7860)), native=False, window_size=(1280, 820), reload=False, show=False, uvicorn_ws_max_size=50 * 1024 * 1024)
 
