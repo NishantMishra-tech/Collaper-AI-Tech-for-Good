@@ -32,12 +32,8 @@ def load_env_keys() -> dict:
 
 # Ordered fallback chains: if the primary model fails or hits a rate limit,
 # Collaper AI automatically cascades down to the next available model.
-FAST_MODELS = [
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash","gemini-3.5-flash-lite", "gemini-3-flash-preview"]
-
-PRO_MODELS = ["gemini-3-flash-preview", "gemini-3.5-flash-lite"]
-
+FAST_MODELS = ["gemini-3.5-flash-lite", "@cf/meta/llama-3.1-8b-instruct-fast", "gemini-3-flash-preview"]
+PRO_MODELS = ["gemini-3-flash-preview", "@cf/meta/llama-3.1-8b-instruct-fast", "gemini-3.5-flash-lite"]
 
 def _call_hf_image(prompt: str, hf_token: str) -> tuple[bool, bytes | str]:
     if not hf_token:
